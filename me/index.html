@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hệ sinh thái Mê</title>
+<meta name="description" content="Hệ sinh thái Mê: Mê Setup (đồ in 3D cho góc làm việc), Mê lập trình – AI (video công nghệ mỗi ngày), MeMimic (nhân vật hoạt hình cho livestream giấu mặt) và Mê Studio (ứng dụng ngắm chụp).">
+<meta property="og:title" content="Hệ sinh thái Mê">
+<meta property="og:description" content="Mê Setup, Mê lập trình – AI, MeMimic và Mê Studio: bốn sản phẩm, cùng một chữ Mê.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231C1733'/><rect x='6' y='8' width='4' height='16' fill='%23FF7A1A'/><rect x='12' y='8' width='4' height='16' fill='%232F5BFF'/><rect x='18' y='8' width='4' height='16' fill='%2319C37D'/><rect x='24' y='8' width='3' height='16' fill='%23FFC72C'/></svg>">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{
+  --ink:#1C1733;
+  --paper:#F4F5F8;
+  --rule:#C9C8D6;
+  --muted:#565270;
+  --setup:#FF7A1A;
+  --code:#2F5BFF;
+  --mimic:#19C37D;
+  --studio:#FFC72C;
+  --wrap:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+
+/* ---------- hero: one "Mê", four endings ---------- */
+.hero{padding:72px 0 88px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px;color:var(--muted);margin-bottom:clamp(48px,9vw,110px)}
+.top .mark{display:flex;gap:3px}
+.top .mark i{width:7px;height:22px;border-radius:2px}
+.tree{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:clamp(14px,2.4vw,34px)}
+.tree .root{font-size:clamp(120px,23vw,300px);font-weight:800;letter-spacing:-.06em;line-height:.8;padding-bottom:.06em}
+.tree ul{list-style:none;position:relative;padding-left:clamp(26px,3.4vw,46px)}
+.tree ul::before{content:"";position:absolute;left:0;top:.62em;bottom:.62em;width:4px;border-radius:2px;background:var(--ink)}
+.tree li{position:relative;font-size:clamp(34px,6.2vw,80px);font-weight:800;letter-spacing:-.035em;line-height:1.12}
+.tree li::before{content:"";position:absolute;left:calc(-1 * clamp(26px,3.4vw,46px));top:.58em;width:clamp(18px,2.6vw,34px);height:4px;border-radius:2px;background:var(--ink)}
+.tree a{text-decoration:none;display:inline-flex;align-items:center;gap:.28em}
+.tree a .dot{width:.36em;height:.36em;border-radius:50%;flex:none;transition:transform .15s}
+.tree a:hover .w{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em}
+.tree a:hover .dot{transform:scale(1.25)}
+.intro{margin-top:clamp(40px,6vw,72px);max-width:52ch;font-size:clamp(18px,1.7vw,21px);color:var(--muted)}
+.intro b{color:var(--ink);font-weight:700}
+@media (max-width:640px){
+  .tree{grid-template-columns:1fr;row-gap:10px}
+  .tree .root{font-size:150px}
+}
+@media (prefers-reduced-motion:reduce){.tree a .dot{transition:none}}
+
+/* ---------- product bands ---------- */
+.prod{padding:clamp(64px,9vw,112px) 0}
+.prod .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
+.prod h2{font-size:clamp(44px,6.6vw,88px);font-weight:800;letter-spacing:-.04em;line-height:.98}
+.prod .what{margin-top:18px;font-size:clamp(17px,1.5vw,19px);font-weight:600;max-width:30ch}
+.prod .body p{max-width:56ch}
+.prod ul.facts{list-style:none;margin-top:22px;display:grid;gap:12px;max-width:56ch}
+.prod ul.facts li{padding-left:22px;position:relative}
+.prod ul.facts li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:4px;border-radius:2px;background:currentColor}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.links a{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;border:2px solid currentColor;font-weight:700;font-size:15px;text-decoration:none;line-height:1.2}
+.links a svg{width:18px;height:18px;flex:none}
+.links a.main{background:var(--ink);border-color:var(--ink);color:#fff}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.status{display:inline-block;margin-top:26px;padding:8px 14px;border-radius:8px;border:2px dashed currentColor;font-weight:700;font-size:15px}
+@media (max-width:820px){.prod .wrap{grid-template-columns:1fr}}
+
+.setup{background:var(--setup);color:var(--ink)}
+.code{background:var(--code);color:#fff}
+.code .links a.main{background:#fff;border-color:#fff;color:var(--code)}
+.mimic{background:var(--mimic);color:var(--ink)}
+.studio{background:var(--studio);color:var(--ink)}
+
+/* viewfinder corners on Mê Studio: it is the "ngắm" app */
+.studio .frame{position:relative;padding:22px 26px}
+.studio .frame::before,.studio .frame::after{content:"";position:absolute;width:34px;height:34px;border:4px solid var(--ink)}
+.studio .frame::before{left:0;top:0;border-right:0;border-bottom:0}
+.studio .frame::after{right:0;bottom:0;border-left:0;border-top:0}
+
+/* ---------- footer ---------- */
+footer{padding:64px 0 72px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:baseline}
+footer p{color:var(--muted);max-width:52ch}
+footer a{font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <span>Hệ sinh thái Mê</span>
+      <span class="mark" aria-hidden="true"><i style="background:var(--setup)"></i><i style="background:var(--code)"></i><i style="background:var(--mimic)"></i><i style="background:var(--studio)"></i></span>
+    </div>
+
+    <h1 class="tree">
+      <span class="root">Mê</span>
+      <ul>
+        <li><a href="#me-setup"><span class="dot" style="background:var(--setup)"></span><span class="w">Setup</span></a></li>
+        <li><a href="#me-lap-trinh"><span class="dot" style="background:var(--code)"></span><span class="w">lập trình</span></a></li>
+        <li><a href="#memimic"><span class="dot" style="background:var(--mimic)"></span><span class="w">Mimic</span></a></li>
+        <li><a href="#me-studio"><span class="dot" style="background:var(--studio)"></span><span class="w">Studio</span></a></li>
+      </ul>
+    </h1>
+
+    <p class="intro">Bốn sản phẩm, cùng một chữ <b>Mê</b>: đồ in 3D cho góc làm việc, kênh video công nghệ và AI, phần mềm livestream không cần lộ mặt, và một ứng dụng ngắm chụp ảnh đang được làm.</p>
+  </div>
+</header>
+
+<main>
+  <section class="prod setup" id="me-setup" aria-labelledby="h-setup">
+    <div class="wrap">
+      <div>
+        <h2 id="h-setup">Mê Setup</h2>
+        <p class="what">Biến góc của bạn thành thứ bạn mê.</p>
+      </div>
+      <div class="body">
+        <p>Đồ in 3D cho góc làm việc: kệ và giá đỡ, hộp đựng, quản lý dây, móc khoá và quà cá nhân hoá, in theo yêu cầu.</p>
+        <ul class="facts">
+          <li>13 công cụ in 3D miễn phí chạy ngay trên trình duyệt, không cần cài đặt hay tài khoản: cắt model 3D, móc khoá tên và bảng QR, vỏ hộp điện tử, lithophane từ ảnh, tính giá in…</li>
+          <li>Bài hướng dẫn và mô hình 3D cho người mới bắt đầu in.</li>
+        </ul>
+        <div class="links">
+          <a class="main" href="https://mesetup.vn/">Vào mesetup.vn</a>
+          <a href="https://www.facebook.com/mesetup/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg>Facebook</a>
+          <a href="https://www.tiktok.com/@levanbinh240803" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.8 3.8v2.6c-1.3.1-2.5-.3-3.8-1v5.4c0 6.8-7.4 8.9-10.4 4-1.9-3.1-.7-8.6 5.5-8.8v2.8c-.5.1-1 .2-1.4.4-1.4.5-2.2 1.4-2 3 .4 3 6 3.9 5.5-2V3h2.8z"/></svg>TikTok</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod code" id="me-lap-trinh" aria-labelledby="h-code">
+    <div class="wrap">
+      <div>
+        <h2 id="h-code">Mê lập trình – AI</h2>
+        <p class="what">Mỗi ngày một video ngắn về công nghệ và AI.</p>
+      </div>
+      <div class="body">
+        <p>Kênh video dọc trên Facebook và TikTok: repo GitHub đáng thử, tin AI mới, ứng dụng hữu ích, kèm các bước làm theo được ngay.</p>
+        <ul class="facts">
+          <li>Series “Mỗi ngày 1 repo AI”: mỗi tập giới thiệu một repo đang được chú ý và cách dùng nó.</li>
+          <li>Hình ảnh và số liệu lấy từ nguồn thật, có ghi nguồn trong từng cảnh.</li>
+        </ul>
+        <div class="links">
+          <a class="main" href="https://www.facebook.com/melaptrinhvaAI/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg>Xem trên Facebook</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod mimic" id="memimic" aria-labelledby="h-mimic">
+    <div class="wrap">
+      <div>
+        <h2 id="h-mimic">MeMimic</h2>
+        <p class="what">Bạn chơi, nhân vật làm theo bạn từng cử chỉ.</p>
+      </div>
+      <div class="body">
+        <p>Phần mềm Windows đặt một nhân vật hoạt hình 2D hoặc 3D lên livestream, để bạn lên sóng mà không cần lộ mặt.</p>
+        <ul class="facts">
+          <li>Bản miễn phí: 6 nhân vật, làm theo bàn phím, chuột và tay cầm, không cần webcam.</li>
+          <li>Bản Pro 299.000đ trả một lần, dùng trên 3 máy: chép biểu cảm từ webcam, nhép miệng theo micro, đổi giọng, phản ứng với chat.</li>
+          <li>Chạy trên Windows 10 và 11; kết nối thẳng với Twitch và YouTube.</li>
+        </ul>
+        <div class="links">
+          <a class="main" href="https://memimic.io.vn/download">Tải MeMimic miễn phí</a>
+          <a href="https://memimic.io.vn/">memimic.io.vn</a>
+          <a href="https://www.facebook.com/profile.php?id=61596600957444" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg>Facebook</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod studio" id="me-studio" aria-labelledby="h-studio">
+    <div class="wrap">
+      <div class="frame">
+        <h2 id="h-studio">Mê Studio</h2>
+        <p class="what">Ứng dụng ngắm và chụp ảnh.</p>
+      </div>
+      <div class="body">
+        <p>Ứng dụng chụp ảnh giúp bạn ngắm khung hình trước khi bấm máy.</p>
+        <span class="status">Đang phát triển</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Hệ sinh thái Mê do Lê Văn Bình xây dựng.</p>
+    <p>Hợp tác hoặc góp ý: <a href="mailto:mesetup.levanbinh2003@gmail.com">mesetup.levanbinh2003@gmail.com</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
