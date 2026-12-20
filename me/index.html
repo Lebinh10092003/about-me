@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hệ sinh thái Mê</title>
-<meta name="description" content="Hệ sinh thái Mê: Mê Setup (công cụ và đồ in 3D cho góc làm việc), Mê lập trình – AI (video công nghệ mỗi ngày), MeMimic (nhân vật hoạt hình cho livestream giấu mặt) và Mê Studio (app Ngắm chụp).">
+<meta name="description" content="Hệ sinh thái Mê: Mê Setup (công cụ và đồ in 3D cho góc làm việc), Mê lập trình - AI (video công nghệ mỗi ngày), MeMimic (nhân vật hoạt hình cho livestream giấu mặt) và Mê Studio (app Ngắm chụp).">
 <meta property="og:title" content="Hệ sinh thái Mê">
-<meta property="og:description" content="Mê Setup, Mê lập trình – AI, MeMimic và Mê Studio: bốn sản phẩm, cùng một chữ Mê.">
+<meta property="og:description" content="Mê Setup, Mê lập trình - AI, MeMimic và Mê Studio: bốn sản phẩm, cùng một chữ Mê.">
 <meta property="og:image" content="https://lebinh10092003.github.io/about-me/me/img/setup-web.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2315131F'/><rect x='6' y='8' width='4' height='16' fill='%23FF7A1A'/><rect x='12' y='8' width='4' height='16' fill='%232F5BFF'/><rect x='18' y='8' width='4' height='16' fill='%2319C37D'/><rect x='24' y='8' width='3' height='16' fill='%23FFC72C'/></svg>">
 <link rel="stylesheet" href="../assets/fonts.css">
@@ -37,12 +37,12 @@ a{color:inherit}
 .top{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px;color:var(--muted);margin-bottom:clamp(40px,7vw,80px)}
 .top .mark{display:flex;gap:3px}
 .top .mark i{width:7px;height:22px;border-radius:2px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
 .tree{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:clamp(12px,2vw,26px)}
-.tree .root{font-size:clamp(100px,13vw,190px);font-weight:800;letter-spacing:-.06em;line-height:.8;padding-bottom:.06em}
+.tree .root{font-size:clamp(90px,11vw,170px);font-weight:800;letter-spacing:-.06em;line-height:.8;padding-bottom:.06em}
 .tree ul{list-style:none;position:relative;padding-left:clamp(24px,2.6vw,38px)}
 .tree ul::before{content:"";position:absolute;left:0;top:.62em;bottom:.62em;width:4px;border-radius:2px;background:var(--ink)}
-.tree li{position:relative;white-space:nowrap;font-size:clamp(28px,3.6vw,50px);font-weight:800;letter-spacing:-.035em;line-height:1.14}
+.tree li{position:relative;white-space:nowrap;font-size:clamp(26px,3vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1.14}
 .tree li::before{content:"";position:absolute;left:calc(-1 * clamp(24px,2.6vw,38px));top:.58em;width:clamp(16px,1.9vw,28px);height:4px;border-radius:2px;background:var(--ink)}
 .tree a{text-decoration:none;display:inline-flex;align-items:center;gap:.26em}
 .tree a .dot{width:.34em;height:.34em;border-radius:50%;flex:none}
@@ -120,6 +120,54 @@ a{color:inherit}
 .m-studio .phone{position:relative;width:min(300px,64%);aspect-ratio:500/660;border-radius:32px}
 .m-studio .phone img{object-position:50% 0}
 
+
+/* ---------- phone layout ---------- */
+@media (max-width:700px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .hero{padding:24px 0 48px}
+  .top{margin-bottom:36px}
+  .tree{column-gap:10px}
+  .tree .root{font-size:84px}
+  .tree ul{padding-left:20px}
+  .tree ul::before{width:3px}
+  .tree li{font-size:27px;line-height:1.2}
+  .tree li::before{left:-20px;width:13px;height:3px}
+  .intro{margin-top:24px;font-size:16px}
+  /* hero images become a swipe row, label under each image */
+  .mosaic{display:flex;grid-template-rows:none;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:28px -20px 0;padding:0 20px 6px;scrollbar-width:none}
+  .mosaic::-webkit-scrollbar{display:none}
+  .tile{flex:0 0 54%;scroll-snap-align:start;aspect-ratio:9/16;border-radius:20px}
+  .tile span{left:12px;bottom:12px;font-size:15px;padding:7px 13px}
+  .tile img{object-position:50% 30%}
+  .t-code img{object-position:50% 45%}
+  .t-mimic img{object-position:50% 30%}
+
+  .prod{padding:52px 0 60px}
+  .prod .wrap{gap:28px}
+  .prod figure{order:-1}
+  .prod.flip .text{order:0}
+  .prod h2{font-size:40px}
+  .prod h2 i{width:44px;height:6px;margin-bottom:16px}
+  .prod .what{font-size:18px;margin-top:12px}
+  .prod .text p.d{margin-top:12px}
+  .facts{gap:8px;margin-top:16px}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+  .links a{justify-content:center;padding:13px 12px}
+  .links a.main{grid-column:1 / -1;font-size:16px}
+  .cap{font-size:13px}
+
+  .m-setup{padding-bottom:0}
+  .m-setup .window{width:100%}
+  .m-setup .phones{position:static;width:auto;margin-top:12px;gap:12px}
+  .m-code{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
+  .m-code::-webkit-scrollbar{display:none}
+  .m-code .phone{flex:0 0 58%;scroll-snap-align:start;margin-top:0!important}
+  .m-mimic .stage img{aspect-ratio:1/1}
+  .m-studio{padding:8px 0}
+  .m-studio .phone{width:64%}
+  footer{padding:40px 0 48px}
+}
 /* ---------- footer ---------- */
 footer{padding:56px 0 64px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:baseline}
@@ -142,7 +190,7 @@ footer a{font-weight:700;color:var(--ink)}
           <span class="root">Mê</span>
           <ul>
             <li><a href="#me-setup"><span class="dot" style="background:var(--setup)"></span><span class="w">Setup</span></a></li>
-            <li><a href="#me-lap-trinh"><span class="dot" style="background:var(--code)"></span><span class="w">lập trình</span></a></li>
+            <li><a href="#me-lap-trinh"><span class="dot" style="background:var(--code)"></span><span class="w">lập trình - AI</span></a></li>
             <li><a href="#memimic"><span class="dot" style="background:var(--mimic)"></span><span class="w">Mimic</span></a></li>
             <li><a href="#me-studio"><span class="dot" style="background:var(--studio)"></span><span class="w">Studio</span></a></li>
           </ul>
@@ -152,7 +200,7 @@ footer a{font-weight:700;color:var(--ink)}
 
       <div class="mosaic">
         <a class="tile t-setup" href="#me-setup"><img src="img/setup-mockhoa.jpg" alt="Móc khoá Mê Setup in 3D nhiều màu"><span style="background:var(--setup)">Mê Setup</span></a>
-        <a class="tile t-code" href="#me-lap-trinh"><img src="img/code-cinetic.jpg" alt="Ảnh bìa video Mê lập trình – AI: Mỗi ngày 1 repo AI"><span style="background:var(--code);color:#fff">Mê lập trình – AI</span></a>
+        <a class="tile t-code" href="#me-lap-trinh"><img src="img/code-cinetic.jpg" alt="Ảnh bìa video Mê lập trình - AI: Mỗi ngày 1 repo AI"><span style="background:var(--code);color:#fff">Mê lập trình - AI</span></a>
         <a class="tile t-mimic" href="#memimic"><img src="img/mimic-mimo.jpg" alt="Mimo, linh vật của MeMimic, ngồi trước bàn phím"><span style="background:var(--mimic)">MeMimic</span></a>
         <a class="tile t-studio" href="#me-studio"><img src="img/studio-app.jpg" alt="Màn hình mở đầu app Ngắm chụp"><span style="background:var(--studio)">Mê Studio</span></a>
       </div>
@@ -197,7 +245,7 @@ footer a{font-weight:700;color:var(--ink)}
   <section class="prod code flip" id="me-lap-trinh" aria-labelledby="h-code">
     <div class="wrap">
       <div class="text">
-        <h2 id="h-code"><i style="background:var(--code)"></i>Mê lập trình – AI</h2>
+        <h2 id="h-code"><i style="background:var(--code)"></i>Mê lập trình - AI</h2>
         <p class="what">Mỗi ngày một video ngắn về công nghệ và AI.</p>
         <p class="d">Kênh video dọc trên Facebook và TikTok: repo GitHub đáng thử, tin AI mới, ứng dụng hữu ích, kèm các bước làm theo được ngay.</p>
         <ul class="facts">
