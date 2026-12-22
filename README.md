@@ -1,8 +1,13 @@
-# Lê Văn Bình — About me
+# Hệ sinh thái Mê
 
-Landing page giới thiệu Lê Văn Bình: giáo viên STEAM, huấn luyện viên Robotics (WRO, Enjoy AI) và Lập trình thi đấu (HKICO, Tin học trẻ), cùng hành trình với các học sinh.
+Trang giới thiệu hệ sinh thái Mê của Lê Văn Bình: Mê Setup, Mê lập trình - AI, MeMimic và Mê Studio.
 
-- Trang web: https://lebinh10092003.github.io/about-me/
-- Portfolio PDF: [assets/LeVanBinh-Portfolio.pdf](assets/LeVanBinh-Portfolio.pdf)
+| Đường dẫn | Nội dung |
+|---|---|
+| [/](https://lebinh10092003.github.io/about-me/) | Hệ sinh thái Mê (`index.html`, ảnh ở `me/img/`) |
+| [/steam/](https://lebinh10092003.github.io/about-me/steam/) | Trang cũ, lưu trữ: giáo viên STEAM, huấn luyện viên Robotics và Lập trình thi đấu |
+| `/me/` | Địa chỉ cũ của trang Mê, tự chuyển về trang gốc |
 
-Trang tĩnh (HTML/CSS/JS thuần), không cần build. Bật GitHub Pages: **Settings → Pages → Deploy from a branch → `main` / `(root)`**.
+- Portfolio STEAM (PDF): [assets/LeVanBinh-Portfolio.pdf](assets/LeVanBinh-Portfolio.pdf)
+
+Trang tĩnh (HTML/CSS/JS thuần), không cần build. GitHub Pages: **Settings → Pages → Deploy from a branch → `main` / `(root)`**.
